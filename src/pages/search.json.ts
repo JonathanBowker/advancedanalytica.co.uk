@@ -68,7 +68,7 @@ export async function GET() {
       snippet:
         'iBOM is the Intelligent Business Operating Model. In two half-day Bootcamp sessions, map your tools, collect and transform your data and ask it questions. Start with a free diagnostic, then explore retained guidance and building support.',
       searchText:
-        'iBOM Bootcamp bootcamps Intelligent Business Operating Model two half days free diagnostic Data Foundry Data Store AI Gateway Advisory retained AI guidance Building workshop business operations use cases platform onboarding rollout training AI schedule'
+        'iBOM Bootcamp bootcamps Intelligent Business Operating Model two half days free diagnostic Data Foundry Data Store AI Gateway Steering retained AI guidance Operating workshop business operations use cases platform onboarding rollout training AI schedule'
     },
     {
       title: 'Enterprise',
