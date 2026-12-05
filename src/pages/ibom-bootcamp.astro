@@ -93,9 +93,12 @@ const reasons = [
               Your data, our experts, and the art of the possible. We start with a discovery call, then spend up to five days with you in person.
             </p>
           </div>
-          <div class="mt-8">
+          <div class="mt-8 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <a href="/company/contact/?topic=ibom-bootcamp#contact-form" class="home-hero__button">
               Book your discovery call <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#overview" class="home-hero__button bootcamp-masthead__secondary">
+              More about the Bootcamp <span aria-hidden="true">↓</span>
             </a>
           </div>
       </div>
@@ -253,6 +256,17 @@ const reasons = [
     gap: 0.75rem;
     white-space: normal;
     text-align: center;
+  }
+
+  .bootcamp-masthead__secondary {
+    border-color: color-mix(in srgb, var(--color-paper) 40%, transparent);
+    background: transparent;
+    color: var(--color-paper);
+  }
+
+  .bootcamp-masthead__secondary:hover {
+    border-color: var(--color-paper);
+    background: color-mix(in srgb, var(--color-paper) 10%, transparent);
   }
 
   .bootcamp-section-grid { display: grid; gap: 3rem; }
