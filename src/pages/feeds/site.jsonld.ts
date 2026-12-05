@@ -2,6 +2,7 @@ import { getCollection } from 'astro:content';
 import { SITE_URL } from '../../lib/seo/site';
 import { buildDataFeed } from '../../lib/seo/feeds';
 import { getGeneratedCoverPath } from '../../lib/contentCover';
+import { bootcampDescription } from '../../lib/bootcampContent';
 
 export const prerender = true;
 
@@ -35,7 +36,7 @@ export async function GET() {
       url: `${SITE_URL}/company/jonny-bowker/`,
       title: 'Jonny Bowker',
       description:
-        'Jonny Bowker is the founder and principal expert behind Advanced Analytica, an Accredited Legal Technologist advising Fortune 500 businesses on data, governance, and agentic AI systems.',
+        'Jonny Bowker is the founder and principal AI specialist behind Advanced Analytica, an Accredited Legal Technologist advising Fortune 500 businesses on data, governance, and agentic AI systems.',
       itemType: 'ProfilePage',
       tags: ['Jonny Bowker', 'Founder', 'Advanced Analytica', 'Agentic AI']
     },
@@ -74,8 +75,7 @@ export async function GET() {
     {
       url: `${SITE_URL}/ibom-bootcamp/`,
       title: 'iBOM Bootcamp',
-      description:
-        'Two half-day iBOM Bootcamp sessions focused on a process you choose. Map your tools, prepare your data and explore AI in operations. Start with a free diagnostic.',
+      description: bootcampDescription,
       itemType: 'WebPage',
       tags: ['IBOM', 'Bootcamp', 'Workshop']
     },

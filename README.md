@@ -27,6 +27,30 @@ pnpm dev
 pnpm build
 ```
 
+## Contact enquiry email
+
+The contact form sends enquiries through Amazon SES. Local delivery needs its
+own email configuration, even when the form renders correctly.
+
+Configure these settings in your local, ignored `.env` file:
+
+- `AWS_SES_REGION`: the region containing the site's SES sender identity.
+- `LEAD_EMAIL_FROM`: an email address covered by a verified SES identity.
+- `LEAD_EMAIL_TO`: the inbox that should receive enquiries.
+- `AWS_PROFILE`: an authenticated AWS profile with permission to send via SES.
+
+The server uses the [AWS SDK credential provider chain](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-node.html)
+when explicit credentials are absent. Deployments can instead supply both
+`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, plus `AWS_SESSION_TOKEN` when
+using temporary credentials. A partial access-key pair is rejected.
+
+SES requires a [verified sender identity](https://docs.aws.amazon.com/ses/latest/dg/verify-addresses-and-domains.html).
+Accounts in the SES sandbox also require a verified recipient. Restart the
+development server after changing the configuration.
+
+The form reports an error if email delivery fails. It only shows success after
+SES accepts the message.
+
 ## Deployment (DigitalOcean)
 
 - Build command: `pnpm build`

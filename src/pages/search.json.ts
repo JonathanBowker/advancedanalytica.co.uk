@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { bootcampDescription } from '../lib/bootcampContent';
 
 export const prerender = true;
 
@@ -62,13 +63,13 @@ export async function GET() {
     },
     {
       title: 'iBOM Bootcamp',
-      description: 'Two half-day sessions to apply AI to a process you choose, using your own data. Start with a free diagnostic.',
+      description: bootcampDescription,
       url: '/ibom-bootcamp/',
       type: 'Page',
       snippet:
-        'iBOM is the Intelligent Business Operating Model. In two half-day Bootcamp sessions, map your tools, collect and transform your data and ask it questions. Start with a free diagnostic, then explore retained guidance and building support.',
+        `${bootcampDescription} Work with your own data and our experts to develop a first working use case.`,
       searchText:
-        'iBOM Bootcamp bootcamps Intelligent Business Operating Model two half days free diagnostic Data Foundry Data Store AI Gateway Steering retained AI guidance Operating workshop business operations use cases platform onboarding rollout training AI schedule'
+        'iBOM Bootcamp bootcamps Intelligent Business Operating Model in person one to five days five consecutive days complexity free diagnostic Data Foundry Data Store API Gateway MCP Gateway Advisory retained AI guidance Operating workshop business operations use cases platform onboarding rollout training AI schedule'
     },
     {
       title: 'Enterprise',

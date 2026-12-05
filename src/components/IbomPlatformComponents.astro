@@ -1,0 +1,164 @@
+---
+import { exampleInvoiceRows, ibomPlatformComponents } from '../lib/ibomPlatform';
+const amountFormat = new Intl.NumberFormat('en-GB');
+---
+
+<section id="ibom-components" class="platform-components bg-background text-ink" aria-labelledby="ibom-components-title" data-platform-components data-no-text-reveal>
+  <div class="container-wide py-20 md:py-28">
+    <div class="platform-header">
+      <div>
+        <p class="platform-kicker">The platform</p>
+        <h2 id="ibom-components-title" class="mt-5 text-4xl font-extrabold tracking-tight md:text-6xl">iBOM platform components</h2>
+      </div>
+      <p class="max-w-2xl text-lg leading-relaxed text-steel md:self-end md:text-xl">
+        Four connected components take your business knowledge from raw to working.
+        They prepare it, govern it, serve it through one API and give people and AI agents controlled access.
+      </p>
+    </div>
+
+    <div class="platform-cards mt-12 lg:mt-16" role="tablist" aria-label="iBOM platform components" aria-orientation="horizontal" data-platform-tabs>
+      {ibomPlatformComponents.map((component, index) => (
+        <button type="button" id={`platform-tab-${index}`} class="platform-card ibom-component" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`platform-panel-${index}`} tabindex={index === 0 ? 0 : -1} data-platform-tab data-platform-title={component.title}>
+          <span class="platform-kicker">0{index + 1} / {component.role}</span>
+          <span class="platform-card__title">{component.title}</span>
+          <span class="platform-card__line">{component.line}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="platform-pulse" aria-hidden="true" data-platform-pulse>
+      <span class="platform-pulse__rail"></span>
+      <span class="platform-pulse__fill"></span>
+      <div class="platform-pulse__nodes">
+        {ibomPlatformComponents.map((_, index) => <span class="platform-pulse__node" data-platform-node data-filled={index === 0 ? 'true' : 'false'}></span>)}
+      </div>
+      <span class="platform-pulse__dot"></span>
+    </div>
+
+    <div class="platform-panel-shell" data-platform-panel-shell>
+      <div class="platform-toolbar">
+        <p class="platform-mode" data-platform-mode>Explore each component</p>
+        <button type="button" class="platform-play" aria-label="Pause automatic component changes" data-platform-play hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-platform-pause-icon><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-platform-play-icon hidden><path d="m4 2 10 6-10 6z" /></svg>
+          <span data-platform-play-label>Pause</span>
+        </button>
+      </div>
+      <div class="platform-panels">
+        {ibomPlatformComponents.map((component, index) => (
+          <article id={`platform-panel-${index}`} class="platform-panel" role="tabpanel" aria-labelledby={`platform-tab-${index}`} aria-hidden={index === 0 ? 'false' : 'true'} inert={index !== 0} tabindex={index === 0 ? 0 : -1} data-platform-panel>
+            <div class="platform-panel__copy">
+              <p class="platform-kicker">0{index + 1} / {component.role}</p>
+              <h3 class="mt-5 text-3xl font-bold tracking-tight text-ink md:text-4xl">{component.title}</h3>
+              <p class="platform-summary">{component.summary}</p>
+              <ul class="platform-bullets">
+                {component.bullets.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            </div>
+            <div class="platform-panel__aside">
+              {index === 2 ? (
+                <div class="platform-demo" data-platform-demo>
+                  <p class="platform-kicker">Static example</p>
+                  <p id="platform-demo-caption" class="platform-demo__caption">Example data. Same question, open supplier invoices. Choose who is asking.</p>
+                  <div class="platform-people" role="group" aria-label="Choose who is asking" aria-describedby="platform-demo-caption">
+                    <button type="button" aria-pressed="true" class="platform-person" data-platform-person="Paul Smith">Paul Smith</button>
+                    <button type="button" aria-pressed="false" class="platform-person" data-platform-person="David Jones">David Jones</button>
+                  </div>
+                  <div class="platform-demo__table-shell">
+                    <table aria-label="Open supplier invoices for Paul Smith" data-platform-invoice-table>
+                      <thead><tr><th scope="col">Supplier</th><th scope="col">Amount</th></tr></thead>
+                      <tbody data-platform-invoice-rows>
+                        {exampleInvoiceRows['Paul Smith'].map((row) => <tr><td>{row.supplier}</td><td>{amountFormat.format(row.amount)}</td></tr>)}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ) : (
+                <div class="platform-outcome">
+                  <span class="platform-kicker">Outcome</span>
+                  <p>{component.result}</p>
+                  <span class="platform-outcome__arrow" aria-hidden="true">→</span>
+                </div>
+              )}
+            </div>
+            {index === 2 && <footer class="platform-result"><span>Outcome:</span> {component.result}</footer>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/ibom-platform-components';
+</script>
+
+<style>
+  .platform-components { --component-gap: 1.25rem; }
+  .platform-header { display: grid; gap: 3rem; }
+  .platform-kicker { color: var(--color-accent); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; line-height: 1.5; }
+  .platform-header > div > .platform-kicker { font-size: 1rem; }
+  .platform-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--component-gap); }
+  .platform-card {
+    display: flex; min-width: 0; min-height: 12rem; flex-direction: column; align-items: flex-start; gap: 1rem;
+    border: 1px solid var(--color-fog); border-radius: 1.25rem; padding: clamp(1.125rem, 2.2vw, 1.75rem);
+    background: var(--color-surface); color: var(--color-ink); cursor: pointer; text-align: left; text-transform: none;
+    box-shadow: var(--shadow-outline); transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+  .platform-card[aria-selected='true'] {
+    border-color: color-mix(in srgb, var(--color-accent) 65%, var(--color-fog));
+    background: color-mix(in srgb, var(--color-accent) 5%, var(--color-surface));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .platform-card:hover:not([aria-selected='true']) { border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-fog)); }
+  }
+  /* Share text rows so wrapped titles never push one card's description out of line. */
+  @supports (grid-template-rows: subgrid) {
+    .platform-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; justify-items: start; }
+  }
+  .platform-card__title { font-family: var(--font-display); font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.2; }
+  .platform-card__line { color: var(--color-steel); font-size: 0.9375rem; line-height: 1.5; }
+  .platform-pulse { position: relative; height: 2.75rem; margin-block: 0.5rem; }
+  .platform-pulse__rail, .platform-pulse__fill { position: absolute; top: calc(50% - 1px); left: var(--pulse-start, 12.5%); height: 1px; }
+  .platform-pulse__rail { width: var(--pulse-length, 75%); background: var(--color-fog); }
+  .platform-pulse__fill { width: var(--pulse-offset, 0px); background: var(--color-accent); transition: width 900ms ease; }
+  .platform-pulse__nodes { display: grid; height: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; justify-items: center; gap: var(--component-gap); }
+  .platform-pulse__node { z-index: 1; width: 0.75rem; height: 0.75rem; border: 2px solid var(--color-fog); border-radius: 50%; background: var(--color-paper); transition: border-color 180ms ease, background-color 180ms ease; }
+  .platform-pulse__node[data-filled='true'] { border-color: var(--color-accent); background: var(--color-accent); }
+  .platform-pulse__dot { position: absolute; top: calc(50% - 0.625rem); left: calc(var(--pulse-start, 12.5%) + var(--pulse-offset, 0px)); width: 1.25rem; height: 1.25rem; margin-left: -0.625rem; border: 1px solid var(--color-accent); border-radius: 50%; background: color-mix(in srgb, var(--color-accent) 18%, transparent); transition: left 900ms ease; }
+  .platform-panel-shell { overflow: clip; border: 1px solid var(--color-fog); border-radius: 1.25rem; background: var(--color-surface); box-shadow: var(--shadow-outline); }
+  .platform-toolbar { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--color-fog); padding: 0.75rem clamp(1.25rem, 3vw, 2rem); }
+  .platform-mode { color: var(--color-steel); font-size: 0.875rem; }
+  .platform-play { display: inline-flex; min-width: 6rem; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.6rem; border: 1px solid var(--color-fog); border-radius: 0.875rem; padding: 0.5rem 1rem; background: var(--color-paper); color: var(--color-ink); font-size: 0.875rem; font-weight: 600; text-transform: none; cursor: pointer; }
+  .platform-play[hidden], .platform-play svg[hidden] { display: none; }
+  /* Overlapping grid items reserve the tallest panel's space without measuring text in JS. */
+  .platform-panels { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 30rem; }
+  .platform-panel { display: grid; grid-area: 1 / 1; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-content: start; gap: 2rem 3rem; padding: clamp(1.5rem, 3.5vw, 3rem); opacity: 1; visibility: visible; transition: opacity 220ms ease, visibility 0s; }
+  .platform-panel[aria-hidden='true'] { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 220ms ease, visibility 0s 220ms; }
+  .platform-panel[aria-hidden='false'] { position: relative; z-index: 1; }
+  .platform-panel__copy, .platform-panel__aside { min-width: 0; }
+  .platform-summary { margin-top: 1.25rem; color: var(--color-steel); font-size: 1.125rem; line-height: 1.6; }
+  .platform-bullets { display: grid; gap: 1rem; margin-top: 1.5rem; padding-left: 1.2rem; list-style: disc; color: var(--color-steel); line-height: 1.6; }
+  .platform-bullets li::marker { color: var(--color-accent); }
+  .platform-panel__aside { display: flex; }
+  .platform-outcome { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 1.5rem; border-radius: 1rem; padding: clamp(1.5rem, 3vw, 2rem); background: color-mix(in srgb, var(--color-accent) 6%, var(--color-paper)); }
+  .platform-outcome > p { max-width: 20ch; font-family: var(--font-display); font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 600; line-height: 1.25; }
+  .platform-outcome__arrow { margin-top: auto; color: var(--color-accent); font-size: 2rem; }
+  .platform-result { grid-column: 1 / -1; border-top: 1px solid var(--color-fog); padding-top: 1.25rem; color: var(--color-accent); font-weight: 600; line-height: 1.5; }
+  .platform-demo { width: 100%; border: 1px solid var(--color-fog); border-radius: 1rem; padding: 1.25rem; background: var(--color-paper); }
+  .platform-demo__caption { margin-top: 0.75rem; color: var(--color-steel); font-size: 0.875rem; line-height: 1.6; }
+  .platform-people { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .platform-person { min-width: 4.5rem; min-height: 2.75rem; border: 1px solid var(--color-fog); border-radius: 0.875rem; padding: 0.5rem 1rem; background: var(--color-surface); color: var(--color-ink); font-size: 0.875rem; font-weight: 600; text-transform: none; cursor: pointer; }
+  .platform-person[aria-pressed='true'] { border-color: var(--color-accent); background: var(--color-accent); color: #fff; }
+  .platform-demo__table-shell { min-height: 11rem; margin-top: 1rem; }
+  .platform-demo table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .platform-demo th { color: var(--color-steel); font-weight: 500; text-align: left; }
+  /* Role switches create fresh cells, so these descendants cannot depend on Astro's scope attribute. */
+  .platform-demo :global(th), .platform-demo :global(td) { height: 2.5rem; border-bottom: 1px solid var(--color-fog); padding: 0.5rem 0; }
+  .platform-demo :global(th:last-child), .platform-demo :global(td:last-child) { padding-left: 0.75rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .platform-card:focus-visible, .platform-play:focus-visible, .platform-person:focus-visible, .platform-panel:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+  @media (min-width: 1024px) { .platform-header { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; align-items: start; } }
+  @media (max-width: 899px) { .platform-panel { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .platform-outcome { min-height: 11rem; } .platform-result { grid-column: 1; } }
+  @media (max-width: 699.98px) { .platform-components { --component-gap: 0.875rem; } .platform-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .platform-pulse { display: none; } .platform-panel-shell { margin-top: 1.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .platform-components *, .platform-components *::before, .platform-components *::after { transition: none !important; } }
+</style>

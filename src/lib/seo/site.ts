@@ -50,7 +50,7 @@ export const JONNY_BOWKER = {
   ],
   jobTitle: 'Founder, Advanced Analytica',
   description:
-    'Jonny Bowker is the founder and principal expert behind Advanced Analytica. He is an Accredited Legal Technologist advising Fortune 500 businesses on data, governance, and agentic AI systems.',
+    'Jonny Bowker is the founder and principal AI specialist behind Advanced Analytica. He is an Accredited Legal Technologist advising Fortune 500 businesses on data, governance, and agentic AI systems.',
   knowsAbout: ENTITY_TOPICS
 };
 

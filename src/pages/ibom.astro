@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AgentBriefDropdown from "../components/AgentBriefDropdown.astro";
 import IbomTabbedVisual from "../components/IbomTabbedVisual.astro";
+import IbomPlatformComponents from "../components/IbomPlatformComponents.astro";
 import AirVisual from "../components/AirVisual.astro";
 import { SITE_URL } from "../lib/seo/site";
 
@@ -164,6 +165,8 @@ const technologyFlow = [
       </div>
     </div>
   </section>
+
+  <IbomPlatformComponents />
 
   <section id="agent-in-the-room" class="scroll-mt-20 bg-paper text-ink">
     <div class="container-wide py-20 md:py-28">

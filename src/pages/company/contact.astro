@@ -21,6 +21,7 @@ const page = {
 };
 
 const programmeStages = [
+  { value: 'ibom-bootcamp', label: 'We are planning an iBOM Bootcamp' },
   { value: 'governance-planning', label: 'We need to work out how to govern our existing AI' },
   { value: 'build-readiness', label: 'We know what we need and are ready to build' },
   { value: 'stalled-programme', label: 'We have started but it has stalled' },
@@ -28,6 +29,9 @@ const programmeStages = [
   { value: 'evaluation', label: 'We are still working out what we need' },
   { value: 'other', label: 'Something else' },
 ];
+
+const requestedTopic = Astro.url.searchParams.get('topic');
+const selectedTopic = programmeStages.find((stage) => stage.value === requestedTopic)?.value ?? '';
 
 const nextSteps = [
   {
@@ -89,6 +93,7 @@ const nextSteps = [
 
         <form
           id="contact-form"
+          class="scroll-mt-24"
           action={leadEndpoint}
           method="POST"
           data-lead-form
@@ -166,9 +171,9 @@ const nextSteps = [
           <div class="aa-contact-field">
             <label for="contact-topic">Where are you in your programme? <span>*</span></label>
             <select id="contact-topic" name="topic" required>
-              <option value="" disabled selected>Select your current stage</option>
+              <option value="" disabled selected={!selectedTopic}>Select your current stage</option>
               {programmeStages.map((stage) => (
-                <option value={stage.value}>{stage.label}</option>
+                <option value={stage.value} selected={stage.value === selectedTopic}>{stage.label}</option>
               ))}
             </select>
           </div>

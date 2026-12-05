@@ -615,14 +615,11 @@ const sendWithSes = async ({
   const accessKeyId = env("AWS_ACCESS_KEY_ID");
   const secretAccessKey = env("AWS_SECRET_ACCESS_KEY");
   const sessionToken = env("AWS_SESSION_TOKEN");
+  const hasAccessKey = !isMissingSecret(accessKeyId);
+  const hasSecretKey = !isMissingSecret(secretAccessKey);
 
-  if (
-    isMissingSecret(accessKeyId) ||
-    isMissingSecret(secretAccessKey) ||
-    !to ||
-    !from
-  ) {
-    console.error("Missing AWS SES credentials, LEAD_EMAIL_TO, or LEAD_EMAIL_FROM");
+  if (hasAccessKey !== hasSecretKey || !to || !from) {
+    console.error("Missing LEAD_EMAIL_TO or LEAD_EMAIL_FROM, or incomplete AWS credentials");
     return { ok: false, error: "email_not_configured" };
   }
 
@@ -637,11 +634,15 @@ const sendWithSes = async ({
 
   const client = new SESv2Client({
     region,
-    credentials: {
-      accessKeyId,
-      secretAccessKey,
-      ...(sessionToken && !isMissingSecret(sessionToken) ? { sessionToken } : {}),
-    },
+    ...(hasAccessKey && hasSecretKey
+      ? {
+          credentials: {
+            accessKeyId,
+            secretAccessKey,
+            ...(sessionToken && !isMissingSecret(sessionToken) ? { sessionToken } : {}),
+          },
+        }
+      : { profile: env("AWS_PROFILE") || undefined }),
   });
 
   try {
