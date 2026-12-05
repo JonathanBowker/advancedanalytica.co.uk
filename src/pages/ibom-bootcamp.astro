@@ -1,0 +1,530 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IbomTabbedVisual from '../components/IbomTabbedVisual.astro';
+import { SITE_URL } from '../lib/seo/site';
+
+const title = 'iBOM® Bootcamp';
+const description = 'Two half-day iBOM Bootcamp sessions focused on a process you choose. Map your tools, prepare your data and explore AI in operations. Start with a free diagnostic.';
+const page = {
+  title,
+  description,
+  url: `${SITE_URL}/ibom-bootcamp/`,
+  breadcrumbs: [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Services', url: `${SITE_URL}/services/` },
+    { name: title, url: `${SITE_URL}/ibom-bootcamp/` },
+  ],
+};
+
+const outcomes = [
+  { title: 'Understand how to apply AI to your business operations' },
+  { title: 'Build a prioritised register of your data and AI use cases' },
+  { title: 'Unify your people with the information they need, when they need it' },
+];
+
+const technologyComponents = [
+  { title: 'Data Foundry', role: 'Prepare', body: 'Build data pipelines that collect, clean and structure your business data, documents and policies. Prepare the knowledge AI needs, with its context and rules attached.' },
+  { title: 'Data Store', role: 'Govern', body: 'Store and govern the data your AI relies on. Keep ownership, provenance and access permissions clear, so people and agents work from approved sources.' },
+  { title: 'AI Gateway', role: 'Use', body: 'Give people and AI agents controlled access to your business knowledge. Ask questions, explore evidence and use the answers to support decisions within your rules.' },
+];
+
+const engagementStages = [
+  { title: 'Bootcamp', detail: 'Two half-day sessions', body: 'Start with a process that matters to your business. Use your own data to test what is feasible, develop an application and build skills you can apply across your operations.' },
+  { title: 'Advisory', detail: 'Retained AI guidance', body: 'We provide retained guidance to turn what you learn into a clear direction. We help prioritise use cases, resolve data and governance questions and guide AI adoption across your operations.' },
+  { title: 'Building', detail: 'We build and run it', body: 'Turn agreed priorities into working applications and agents. We build, test and run systems around your data and processes, with the controls and support to put AI into everyday operations.' },
+];
+
+const sessions = [
+  { title: 'Half day one', body: 'We map your tools and collect your data around the process you choose.' },
+  { title: 'Half day two', body: 'We transform your data. You ask it questions and explore how it can support the work.' },
+];
+
+const reasons = [
+  {
+    title: 'Solving real business problems immediately',
+    label: 'Solve',
+    body: 'Choose a recurring report, a difficult information search or a decision that takes too long. Work with your own data in iBOM to develop a first application with our experts. Test what is feasible, see where the limits sit and improve the result. Your team builds practical skills and the judgement to tackle the next problem.',
+  },
+  {
+    title: 'Moving from chat to automation agents',
+    label: 'Automate',
+    body: 'A new supplier record could trigger checks against your approved policies. An agent might gather evidence, flag a gap and prepare a decision for review. Explore how a business event can start useful work, then define the tools, permissions and human approvals each workflow needs. AI becomes part of a process, with a clear job to do.',
+  },
+  {
+    title: 'Taking control and governing your AI',
+    label: 'Govern',
+    body: 'Your experienced people recognise a useful answer and know when an exception needs attention. Turn that judgement into approved knowledge, clear instructions and operating boundaries. Review AI outputs against real work, record corrections and define where human approval is required. Your team helps shape the capability and the controls that govern its use.',
+  },
+  {
+    title: 'Defining your AI infrastructure by real need',
+    label: 'Validate',
+    body: 'Your infrastructure should follow the work you need AI to do. Test approaches against your own data, permissions and operating requirements. Compare quality, cost, speed and control to understand which models, integrations and deployment patterns fit the job. Record what works and where it falls short, then use that evidence to decide what to invest in next.',
+  },
+  {
+    title: 'Driving change across business functions',
+    label: 'Connect',
+    body: 'Operations knows where the work gets stuck. IT understands the systems. Governance teams know the boundaries. Bring those perspectives together around one process to test assumptions, uncover dependencies and agree responsibilities. Developing a use case together builds a shared understanding of what AI needs and where the same approach could support another team.',
+  },
+  {
+    title: 'Broadening operational capacity with AI',
+    label: 'Expand',
+    body: 'A workflow may need a calculation engine, a business application, an AI agent and a person’s judgement. Explore how those parts could work together to complete more of a task. Test the handovers and the whole process to identify where AI could free up capacity and where your people need to stay involved.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} page={page}>
+  <div data-bootcamp-page data-no-text-reveal>
+  <section class="bootcamp-masthead relative isolate overflow-hidden bg-ink text-paper" aria-labelledby="bootcamp-title">
+    <div class="bootcamp-masthead__media absolute inset-0" aria-hidden="true">
+      <video
+        src="https://actai.studio/videos/air-texture.mp4"
+        poster="https://actai.studio/images/air-texture-poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        data-bootcamp-video
+        class="h-full w-full object-cover"
+      ></video>
+    </div>
+    <div class="absolute inset-0 bg-ink/70" aria-hidden="true"></div>
+    <div class="container-wide relative z-10 py-20 md:py-28">
+      <p class="eyebrow text-center text-[#5eead4]">iBOM<sup>®</sup> Bootcamp</p>
+      <div class="mx-auto mt-10 max-w-4xl text-center">
+          <h1 id="bootcamp-title" class="text-4xl font-extrabold tracking-tight text-paper md:text-6xl">
+            Intelligent business operations bootcamp
+          </h1>
+          <div class="mx-auto mt-7 max-w-prose space-y-6 text-lg leading-relaxed text-paper/85 md:text-xl">
+            <p class="font-semibold text-paper">
+              Work with us to get hands-on with AI, your data and the tools to develop an initial
+              use case. Test ideas in iBOM, see what works and build your team’s
+              understanding as you go.
+            </p>
+            <p>
+              Two half-day sessions. You choose the process. We work with your data.
+            </p>
+          </div>
+          <div class="mt-8">
+            <a href="#schedule-a-bootcamp" class="home-hero__button">
+              Schedule a Bootcamp
+            </a>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview" class="bg-paper text-ink" aria-labelledby="overview-title">
+    <div class="container-wide py-20 md:py-28">
+      <div class="bootcamp-section-grid bootcamp-overview">
+        <div class="bootcamp-overview__intro" data-bootcamp-reveal>
+          <p class="eyebrow">01 / Overview</p>
+          <h2 id="overview-title" class="mt-5 max-w-lg text-4xl font-extrabold tracking-tight text-ink md:text-6xl">
+            Can your business talk to AI?
+          </h2>
+          <p class="mt-7 max-w-prose text-lg leading-relaxed text-steel md:text-xl">
+            Your data sits across files, systems and people’s heads. iBOM,
+            the Intelligent Business Operating Model, brings your data,
+            policies and business context together in a governed model AI can use.
+          </p>
+          <a href="#ibom-technology" class="mt-6 inline-flex items-center gap-3 text-base font-semibold text-accent underline-offset-4 hover:underline">Explore the iBOM technology <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="bootcamp-overview__objectives">
+          <p class="text-xl font-semibold text-ink" data-bootcamp-reveal>Run an iBOM Bootcamp to:</p>
+          <ol class="bootcamp-objectives mt-8 list-none" aria-label="Bootcamp objectives">
+            {outcomes.map((outcome, index) => (
+              <li class="bootcamp-objective" data-bootcamp-reveal data-bootcamp-delay={index * 90}>
+                <span class="bootcamp-objective__number" aria-hidden="true">0{index + 1}</span>
+                <h3 class="text-2xl font-bold tracking-tight text-ink md:text-3xl">{outcome.title}</h3>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <div class="mt-16 border-t border-ink/15 pt-12 md:mt-20 md:pt-16">
+        <div class="bootcamp-section-grid" data-bootcamp-reveal>
+          <h3 class="max-w-lg text-3xl font-bold tracking-tight text-ink md:text-4xl">Start with one use case. Expand with evidence</h3>
+          <p class="max-w-2xl text-lg leading-relaxed text-steel">
+            The Bootcamp opens the door. Retained guidance and building support
+            provide a route from an initial use case to one department and wider
+            operations, as the work and evidence justify it.
+          </p>
+        </div>
+        <ol class="bootcamp-pathway mt-10 grid list-none gap-8 md:mt-12 md:grid-cols-3 md:gap-12" aria-label="From Bootcamp to wider operations" data-bootcamp-reveal="line">
+          {engagementStages.map((stage, index) => (
+            <li class="bootcamp-pathway__stage" data-bootcamp-reveal data-bootcamp-delay={index * 100}>
+              <span class="bootcamp-pathway__point" aria-hidden="true"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-accent" aria-hidden="true">0{index + 1}</span>
+              <h4 class="mt-4 text-2xl font-bold text-ink">{stage.title}</h4>
+              <p class="mt-2 font-semibold text-ink">{stage.detail}</p>
+              <p class="mt-3 leading-relaxed text-steel">{stage.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-ibom-bootcamps-work" class="bg-background text-ink" aria-labelledby="why-title">
+    <div class="container-wide py-20 md:py-28">
+      <div class="bootcamp-section-grid" data-bootcamp-reveal>
+        <div>
+          <p class="eyebrow">02 / The approach</p>
+          <h2 id="why-title" class="mt-5 max-w-lg text-4xl font-extrabold tracking-tight md:text-6xl">Why iBOM Bootcamps Work</h2>
+        </div>
+        <p class="max-w-2xl text-lg leading-relaxed text-steel md:self-end md:text-xl">
+          Start with a real process, work with your own data and our experts,
+          and test the results together. The Bootcamp builds an initial application and
+          the judgement to see where AI can help next.
+        </p>
+      </div>
+      <div class="bootcamp-reasons mt-12 lg:mt-16" data-bootcamp-reasons data-bootcamp-reveal>
+        <div class="bootcamp-reasons__tabs" role="tablist" aria-label="Explore why iBOM Bootcamps work" data-bootcamp-reason-tabs hidden>
+          {reasons.map((reason, index) => (
+            <button type="button" id={`bootcamp-reason-tab-${index}`} class="bootcamp-reason-tab" role="tab" aria-controls={`bootcamp-reason-panel-${index}`} aria-selected={index === 0 ? 'true' : 'false'} aria-label={reason.title} tabindex={index === 0 ? 0 : -1} data-bootcamp-reason-tab>
+              <span class="bootcamp-reason-tab__number" aria-hidden="true">0{index + 1}</span>
+              <span class="bootcamp-reason-tab__title">{reason.title}</span>
+              <span class="bootcamp-reason-tab__short" aria-hidden="true">{reason.label}</span>
+              <span class="bootcamp-reason-tab__arrow" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+        <div class="bootcamp-reasons__content">
+          <div id="bootcamp-reason-panels" class="bootcamp-reasons__panels">
+            {reasons.map((reason, index) => (
+              <article id={`bootcamp-reason-panel-${index}`} class="bootcamp-reason min-w-0 rounded-2xl border border-ink/10 bg-surface p-7 shadow-outline md:p-10" role="tabpanel" aria-labelledby={`bootcamp-reason-tab-${index}`} tabindex="0" data-bootcamp-reason-panel>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">0{index + 1} / {reason.label}</p>
+                <h3 class="mt-8 max-w-xl text-3xl font-bold tracking-tight text-ink md:text-4xl">{reason.title}</h3>
+                <p class="mt-6 max-w-prose text-lg leading-relaxed text-steel">{reason.body}</p>
+              </article>
+            ))}
+          </div>
+          <div class="bootcamp-reasons__controls" data-bootcamp-reason-controls hidden>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold tracking-wide text-steel" data-bootcamp-reason-count aria-hidden="true">01 / 06</p>
+              <div class="bootcamp-reasons__progress mt-3" aria-hidden="true"><span></span></div>
+              <p class="sr-only" data-bootcamp-reason-status role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <div class="flex gap-3">
+              <button type="button" class="bootcamp-reason-arrow" data-bootcamp-reason-previous aria-label="Previous reason" aria-controls="bootcamp-reason-panels" disabled><span aria-hidden="true">←</span></button>
+              <button type="button" class="bootcamp-reason-arrow" data-bootcamp-reason-next aria-label="Next reason" aria-controls="bootcamp-reason-panels"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ibom-technology" class="bg-slate text-paper" aria-labelledby="ibom-technology-title">
+    <div class="container-wide py-20 md:py-28">
+      <p class="eyebrow mb-6 text-center text-strandTeal" data-bootcamp-reveal>Our technology: iBOM</p>
+      <h2 id="ibom-technology-title" class="mx-auto max-w-4xl text-center text-4xl font-extrabold tracking-tight text-paper md:text-6xl" data-bootcamp-reveal>
+        One controlled layer between your workforce, your data, and your AI.
+      </h2>
+      <p class="mx-auto mt-7 max-w-[82ch] text-center text-lg leading-relaxed text-paper/80 md:text-xl" data-bootcamp-reveal data-bootcamp-delay="90">
+        iBOM<sup>®</sup> gives AI controlled access to specialist, proprietary and web data,
+        enabling multi-step research and agent execution with cited, structured
+        outputs across business functions and R&amp;D.
+      </p>
+      <div class="relative mx-auto mt-10 w-full max-w-6xl" aria-label="Business operations delivered through IBOM visualisation">
+        <IbomTabbedVisual modelName="Intelligent Business Operating Model" />
+      </div>
+      <div class="mt-10 flex justify-center">
+        <a href="/how-it-works/" class="home-hero__button">See how it works <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ibom-components" class="bg-background text-ink" aria-labelledby="ibom-components-title">
+    <div class="container-wide py-20 md:py-28">
+      <div class="bootcamp-section-grid" data-bootcamp-reveal>
+        <div>
+          <p class="eyebrow">The platform</p>
+          <h2 id="ibom-components-title" class="mt-5 text-4xl font-extrabold tracking-tight md:text-6xl">iBOM platform components</h2>
+        </div>
+        <p class="max-w-2xl text-lg leading-relaxed text-steel md:self-end md:text-xl">
+          Three connected components collect and prepare your business knowledge, govern
+          the data behind it and give people and AI agents controlled access
+          to put it to work.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3 lg:mt-16">
+        {technologyComponents.map((component, index) => (
+          <article class="ibom-component min-w-0 rounded-2xl border border-ink/10 bg-surface p-7 shadow-outline" data-bootcamp-reveal data-bootcamp-delay={index * 90}>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+              <span aria-hidden="true">0{index + 1} / </span>{component.role}
+            </p>
+            <h3 class="mt-5 text-2xl font-bold tracking-tight text-ink">{component.title}</h3>
+            <p class="mt-4 leading-relaxed text-steel">{component.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule-a-bootcamp" class="border-t border-paper/10 bg-ink text-paper" aria-labelledby="schedule-title">
+    <div class="container-wide bootcamp-section-grid py-20 md:py-28">
+      <div data-bootcamp-reveal>
+        <p class="eyebrow text-[#5eead4]">03 / Your next move</p>
+        <h2 id="schedule-title" class="mt-5 max-w-lg text-4xl font-extrabold tracking-tight md:text-6xl">Schedule a Bootcamp</h2>
+        <p class="mt-7 max-w-md text-lg leading-relaxed text-paper/75">
+          Start with a free diagnostic to identify your most laborious process.
+          Then choose the work to explore in your Bootcamp.
+        </p>
+        <p class="mt-5 max-w-md text-lg leading-relaxed text-paper/75">
+          Bring your people, your tools and your business knowledge. We’ll
+          agree the data needed and the preparation before the sessions.
+        </p>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-paper/15 bg-paper/[0.05] p-7" data-bootcamp-reveal data-bootcamp-delay="100">
+        <h3 class="text-2xl font-bold md:text-3xl">Two half days. Your process</h3>
+        <ol class="mt-7 list-none space-y-6" aria-label="Bootcamp sessions">
+          {sessions.map((session) => (
+            <li class="border-t border-paper/20 pt-5">
+              <h4 class="text-xl font-bold text-paper">{session.title}</h4>
+              <p class="mt-3 leading-relaxed text-paper/75">{session.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-5 text-lg leading-relaxed text-paper/75">
+          Tell us who would take part and your preferred timing. We’ll discuss
+          the scope and preparation before agreeing your Bootcamp.
+        </p>
+        <a href="/company/contact/" class="home-hero__button mt-8">
+          Arrange your free diagnostic <span aria-hidden="true">↗</span>
+        </a>
+        <p class="mt-5 text-sm leading-relaxed text-paper/60">
+          Mention the iBOM Bootcamp in your enquiry, or email
+          <a href="mailto:jonathan@advancedanalytica.co.uk" class="break-words text-paper underline underline-offset-4">jonathan@advancedanalytica.co.uk</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/bootcamp-motion';
+  import '../scripts/bootcamp-reasons';
+</script>
+
+<style>
+  .bootcamp-masthead__media {
+    background: url('https://actai.studio/images/air-texture-poster.jpg') center / cover;
+  }
+
+  .home-hero__button {
+    max-width: 100%;
+    gap: 0.75rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .bootcamp-section-grid { display: grid; gap: 3rem; }
+
+  .bootcamp-objective {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--color-fog);
+  }
+
+  .bootcamp-objective:last-child { border-bottom: 1px solid var(--color-fog); }
+
+  .bootcamp-objective__number {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 25%, var(--color-fog));
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .bootcamp-pathway { position: relative; }
+
+  .bootcamp-pathway::before,
+  .bootcamp-pathway::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0;
+    left: 0.45rem;
+    width: 1px;
+    background: var(--color-fog);
+    transform-origin: top;
+    pointer-events: none;
+  }
+
+  .bootcamp-pathway::after {
+    background: var(--color-accent);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-bootcamp-page].is-motion-enabled .bootcamp-pathway:not(.is-revealed)::after { transform: scaleY(0); }
+
+  .bootcamp-pathway__stage { position: relative; padding-left: 2.25rem; }
+
+  .bootcamp-pathway__point {
+    position: absolute;
+    top: 0.25rem;
+    left: 0;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--color-paper);
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent);
+  }
+
+  .ibom-component {
+    transition: translate 220ms ease, border-color 220ms ease;
+  }
+
+  .bootcamp-reasons,
+  .bootcamp-reasons__panels { display: grid; gap: 1.5rem; }
+
+  .bootcamp-reasons.is-enhanced .bootcamp-reasons__content {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .bootcamp-reasons.is-enhanced .bootcamp-reason { min-height: 28rem; }
+  .bootcamp-reasons.is-enhanced .bootcamp-reasons__panels { touch-action: pan-y pinch-zoom; }
+  .bootcamp-reason[hidden] { display: none; }
+
+  .bootcamp-reasons__tabs {
+    display: flex;
+    gap: 0.5rem;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) var(--color-fog);
+    padding-bottom: 0.75rem;
+  }
+
+  .bootcamp-reason-tab {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    border: 1px solid var(--color-fog);
+    border-radius: 0.875rem;
+    padding: 0.875rem 1rem;
+    background: var(--color-surface);
+    color: var(--color-steel);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+    text-transform: none;
+    cursor: pointer;
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .bootcamp-reason-tab__number { color: var(--color-accent); font-family: var(--font-mono); font-size: 0.75rem; }
+  .bootcamp-reason-tab__title,
+  .bootcamp-reason-tab__arrow { display: none; }
+  .bootcamp-reason-tab[aria-selected='true'] { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-paper); }
+  .bootcamp-reason-tab[aria-selected='true'] .bootcamp-reason-tab__number { color: var(--color-strand-teal); }
+  .bootcamp-reason-tab:hover:not([aria-selected='true']) { border-color: var(--color-accent); color: var(--color-ink); }
+
+  .bootcamp-reasons__controls { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .bootcamp-reasons__controls[hidden],
+  .bootcamp-reasons__tabs[hidden] { display: none; }
+
+  .bootcamp-reasons__progress { height: 2px; overflow: hidden; background: var(--color-fog); }
+  .bootcamp-reasons__progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(var(--reason-progress, 0.1667));
+    transform-origin: left;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bootcamp-reason-arrow {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border: 1px solid var(--color-fog);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .bootcamp-reason-arrow:hover:enabled { border-color: var(--color-accent); color: var(--color-accent); }
+  .bootcamp-reason-arrow:disabled { opacity: 0.35; cursor: default; }
+
+  .bootcamp-reason-tab:focus-visible,
+  .bootcamp-reason-arrow:focus-visible,
+  .bootcamp-reason:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ibom-component:hover {
+      translate: 0 -4px;
+      border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-fog));
+    }
+  }
+
+  a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 5px; }
+  .bootcamp-masthead a:focus-visible,
+  #schedule-a-bootcamp a:focus-visible { outline-color: #5eead4; }
+
+  @media (min-width: 1024px) {
+    .bootcamp-section-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; align-items: start; }
+    .bootcamp-overview__intro { position: sticky; top: 7rem; }
+    .bootcamp-reasons.is-enhanced { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; }
+    .bootcamp-reasons__tabs { display: grid; align-content: start; gap: 0.25rem; overflow: visible; padding: 0; }
+    .bootcamp-reason-tab { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1rem; gap: 1rem; padding: 1.125rem; background: transparent; font-size: 1.125rem; }
+    .bootcamp-reason-tab__title,
+    .bootcamp-reason-tab__arrow { display: block; }
+    .bootcamp-reason-tab__short { display: none; }
+  }
+
+  @media (min-width: 768px) {
+    .bootcamp-pathway::before,
+    .bootcamp-pathway::after {
+      top: 0.45rem;
+      right: 0;
+      bottom: auto;
+      left: 0;
+      width: auto;
+      height: 1px;
+      transform-origin: left;
+    }
+
+    [data-bootcamp-page].is-motion-enabled .bootcamp-pathway:not(.is-revealed)::after { transform: scaleX(0); }
+    .bootcamp-pathway__stage { padding-top: 2.5rem; padding-left: 0; }
+    .bootcamp-pathway__point { top: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bootcamp-masthead__media video { display: none; }
+    .home-hero__button,
+    .bootcamp-pathway::after,
+    .bootcamp-reason-tab,
+    .bootcamp-reason-arrow,
+    .bootcamp-reasons__progress span,
+    .ibom-component { transition: none; }
+    .ibom-component:hover { translate: none; }
+    [data-bootcamp-page].is-motion-enabled .bootcamp-pathway:not(.is-revealed)::after { transform: none; }
+  }
+</style>

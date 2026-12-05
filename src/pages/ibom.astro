@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AgentBriefDropdown from "../components/AgentBriefDropdown.astro";
 import IbomTabbedVisual from "../components/IbomTabbedVisual.astro";
+import AirVisual from "../components/AirVisual.astro";
 import { SITE_URL } from "../lib/seo/site";
 
 const title = "IBOM® and Agent in the Room® Technology";
@@ -158,6 +159,7 @@ const technologyFlow = [
 
       <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
         <a href="/how-it-works/" class="home-dark-outline-cta">SEE HOW IBOM WORKS</a>
+        <a href="/ibom-bootcamp/" class="home-dark-outline-cta">EXPLORE THE BOOTCAMP</a>
         <a href="/services/#agentic-due-diligence" class="home-dark-outline-cta">START DUE DILIGENCE</a>
       </div>
     </div>
@@ -198,30 +200,7 @@ const technologyFlow = [
           </div>
         </div>
 
-        <div class="air-visual overflow-hidden rounded-3xl bg-black">
-          <video
-            src="https://actai.studio/videos/air-texture.mp4"
-            poster="https://actai.studio/images/air-texture-poster.jpg"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            aria-hidden="true"
-            class="aspect-video h-full w-full object-cover"
-          ></video>
-          <div class="air-mark" aria-hidden="true">
-            <svg viewBox="0 0 800 450">
-              <path d="M 192 154 C 152 190, 152 260, 192 296" />
-              <path d="M 152 114 C 92 168, 92 282, 152 336" />
-              <path d="M 112 74 C 28 148, 28 302, 112 376" />
-              <path d="M 608 154 C 648 190, 648 260, 608 296" />
-              <path d="M 648 114 C 708 168, 708 282, 648 336" />
-              <path d="M 688 74 C 772 148, 772 302, 688 376" />
-              <text x="400" y="225">AIR</text>
-            </svg>
-          </div>
-        </div>
+        <AirVisual />
       </div>
     </div>
   </section>
@@ -309,35 +288,5 @@ const technologyFlow = [
       transform: translateY(-3px);
     }
 
-    .air-visual {
-      position: relative;
-    }
-
-    .air-mark {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .air-mark svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .air-mark path {
-      fill: none;
-      stroke: #fff;
-      stroke-width: 16;
-    }
-
-    .air-mark text {
-      fill: #fff;
-      text-anchor: middle;
-      dominant-baseline: central;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 218px;
-      font-weight: 700;
-      letter-spacing: -8px;
-    }
   </style>
 </BaseLayout>

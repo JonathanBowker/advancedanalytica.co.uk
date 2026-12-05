@@ -1,4 +1,10 @@
 ---
+interface Props {
+  modelName?: string;
+}
+
+const { modelName = 'Intelligent Business Operations Manager' } = Astro.props;
+
 const queries = [
   "How can we make a controlled decision using everything our business knows?",
   "Can this pesticide be used on this crop under current regulations?",
@@ -199,7 +205,7 @@ const outputConnections = [
           </g>
         </svg>
         <h3>IBOM<sup>®</sup></h3>
-        <p class="ibom-tabs__panel-name">Intelligent Business Operations Manager</p>
+        <p class="ibom-tabs__panel-name">{modelName}</p>
         <p class="ibom-tabs__panel-description">One controlled layer between data, knowledge, people and AI.</p>
         <div class="ibom-tabs__status">
           AI GOVERNANCE FOR SMARTER BUSINESSES

@@ -61,6 +61,16 @@ export async function GET() {
         'IBOM Intelligent Business Operations Manager technology business data knowledge policy agents workflows govern'
     },
     {
+      title: 'iBOM Bootcamp',
+      description: 'Two half-day sessions to apply AI to a process you choose, using your own data. Start with a free diagnostic.',
+      url: '/ibom-bootcamp/',
+      type: 'Page',
+      snippet:
+        'iBOM is the Intelligent Business Operating Model. In two half-day Bootcamp sessions, map your tools, collect and transform your data and ask it questions. Start with a free diagnostic, then explore retained guidance and building support.',
+      searchText:
+        'iBOM Bootcamp bootcamps Intelligent Business Operating Model two half days free diagnostic Data Foundry Data Store AI Gateway Advisory retained AI guidance Building workshop business operations use cases platform onboarding rollout training AI schedule'
+    },
+    {
       title: 'Enterprise',
       description: 'Enterprise governance and deployment for IBOM.',
       url: '/enterprise',

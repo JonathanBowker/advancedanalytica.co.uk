@@ -72,6 +72,14 @@ export async function GET() {
       tags: ['IBOM', 'Service']
     },
     {
+      url: `${SITE_URL}/ibom-bootcamp/`,
+      title: 'iBOM Bootcamp',
+      description:
+        'Two half-day iBOM Bootcamp sessions focused on a process you choose. Map your tools, prepare your data and explore AI in operations. Start with a free diagnostic.',
+      itemType: 'WebPage',
+      tags: ['IBOM', 'Bootcamp', 'Workshop']
+    },
+    {
       url: `${SITE_URL}/opinions/`,
       title: 'Opinions',
       description:
