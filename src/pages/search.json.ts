@@ -69,7 +69,7 @@ export async function GET() {
       snippet:
         `${bootcampDescription} Work with your own data and our experts to develop a first working use case.`,
       searchText:
-        'iBOM Bootcamp bootcamps Intelligent Business Operating Model in person one to five days five consecutive days complexity free diagnostic Data Foundry Data Store API Gateway MCP Gateway Advisory retained AI guidance Operating workshop business operations use cases platform onboarding rollout training AI schedule'
+        'iBOM Bootcamp bootcamps Intelligent Business Operating Model in person one to five days five consecutive days complexity free discovery call Data Foundry Data Store API Gateway MCP Gateway Advisory retained AI guidance Operating workshop business operations use cases platform onboarding rollout training AI schedule'
     },
     {
       title: 'Enterprise',
